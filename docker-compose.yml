@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgis/postgis:15-3.3
+    container_name: berlin_geo_db
+    environment:
+      POSTGRES_USER: berlin_user
+      POSTGRES_PASSWORD: berlin_password
+      POSTGRES_DB: berlin_green_spaces
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:
